@@ -1,0 +1,70 @@
+name: "AI review finding"
+description: "A single improvement found by an AI cold review of this project's code. One finding per issue."
+title: "[AI review] "
+labels: ["ai-finding"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        File one finding per issue, in the project's own terms, with enough detail
+        that a builder could act on it without the reviewing conversation. Add the
+        matching `area:*` and `severity:*` labels when you file. Do not paste secrets,
+        tokens, private data, or long verbatim copyrighted text.
+  - type: input
+    id: summary
+    attributes:
+      label: Finding
+      description: One sentence stating the problem or opportunity.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - "Security / privacy"
+        - "Code quality / maintainability"
+        - "Bug / correctness"
+        - "Usability / UX"
+        - "Documentation / tests"
+        - "Performance"
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      description: "critical = act now; high = soon; medium = should fix; low = nice to have."
+      options: ["critical", "high", "medium", "low"]
+    validations:
+      required: true
+  - type: textarea
+    id: location
+    attributes:
+      label: Location
+      description: Files, functions, or lines involved. Reference the reviewed commit SHA.
+      placeholder: "src/auth/session.py: login_view() — reviewed at <sha>"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: The concrete failure or cost. For a bug, give inputs/state → wrong result.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested direction
+      description: A sketch of the fix. Not binding — the builder/architect decides scope.
+    validations:
+      required: false
+  - type: input
+    id: reviewer
+    attributes:
+      label: Reviewer / date
+      description: Which AI and model ran the review, and when.
+      placeholder: "Claude (Opus 4.8), 2026-12-14"
+    validations:
+      required: true

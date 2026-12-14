@@ -1,0 +1,49 @@
+name: "Idea / improvement"
+description: "Suggest an improvement to this project (anyone — no code reading required)."
+title: "[Improvement] "
+labels: ["improvement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this to capture any idea for making this project better — a feature,
+        a fix, a rough-edge annoyance, a wish. You do not need to know the code.
+        A triager will tag it and, if accepted, fold it into the roadmap.
+  - type: textarea
+    id: what
+    attributes:
+      label: What would you like to see?
+      description: Describe the improvement in your own words.
+      placeholder: "e.g. The reader should remember the last song I was on when I reopen it."
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why does it matter?
+      description: What problem does it solve, or what would it make better?
+    validations:
+      required: false
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area (best guess)
+      description: Roughly what part of the project is this about? Pick "Not sure" if unclear.
+      options:
+        - "Not sure"
+        - "Functionality / features"
+        - "Usability / UX"
+        - "Performance / speed"
+        - "Security / privacy"
+        - "Reliability / bugs"
+        - "Documentation / tests"
+        - "Other"
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Screenshots, examples, links, or a specific place in the app — optional.
+    validations:
+      required: false

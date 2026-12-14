@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Portfolio coordination hub
+    url: https://github.com/larrybillinger/CumulativeProjectImprovements
+    about: How improvement suggestions are triaged across all of Larry's projects. See docs/improvement-system.md.
+  - name: How AI reviews this project
+    url: https://github.com/larrybillinger/CumulativeProjectImprovements/blob/main/docs/code-review-checklist.md
+    about: The cold-review procedure an AI follows to file "AI review finding" issues here.
