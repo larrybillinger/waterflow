@@ -141,3 +141,7 @@ Requires external providers and WebGL. Fine terrain features smaller than model 
 ## Integrated runtime verification
 
 GitHub Actions builds the Docker image and fetches Classic, GPU Studio, a compiled Studio JavaScript bundle, and API health; it also checks that the tile proxy rejects an unapproved external host. The same checks do not run a graphical WebGL2 browser, and the two engines remain uncalibrated. Container CI should pass before merging a release.
+
+## Roadmap
+
+Versioned plan: [planning/release-roadmap.md](planning/release-roadmap.md). Portfolio coordination: [CumulativeProjectImprovements](https://github.com/larrybillinger/CumulativeProjectImprovements).
