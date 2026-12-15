@@ -19,6 +19,14 @@ import numpy as np
 from PIL import Image
 
 PROVIDER = "https://elevation-tiles-prod.s3.amazonaws.com/terrarium"
+class NoTileRedirect(urllib.request.HTTPRedirectHandler):
+    """The Classic fetcher must stay on the fixed configured provider."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+
+
+_tile_opener = urllib.request.build_opener(NoTileRedirect())
 MAX_SESSIONS = 12
 SESSION_TTL = 3600
 lock = RLock()
@@ -65,7 +73,7 @@ def get_tile(zoom: int, x: int, y: int) -> bytes:
         f"{PROVIDER}/{zoom}/{x}/{y}.png",
         headers={"User-Agent": "Waterflow-Prototype/0.1 (public DEM research)"},
     )
-    with urllib.request.urlopen(request, timeout=12) as response:
+    with _tile_opener.open(request, timeout=12) as response:
         data = response.read(1_500_001)
     if len(data) > 1_500_000:
         raise ValueError("Terrain tile exceeds configured size")

@@ -20,3 +20,7 @@ Both routes / and /studio/ should load on one origin after Docker build. Studio 
 ## Automated integrated-runtime check (v0.3.1)
 
 The GitHub Actions integration-smoke job builds the combined Docker image and starts it on localhost:8086. It checks /api/health, Classic root HTML and its Studio navigation, Studio HTML and its Classic return link, an actual generated Studio JS bundle, and HTTP 400 for an unallowlisted host at /api/tiles. Failure prints container logs. This is an HTTP and build test, not a browser/WebGL or hydraulic calibration test.
+
+## v0.3.2 tile safety
+
+Synthetic regression: `pytest -q tests/test_bounded_tiles.py`. Classic redirect handler must refuse redirect; Studio stream closes on size/encoding/status errors, never caches partial/invalid data and accepts a bounded valid image. No external tile request from these tests. Full Classic/Studio and Docker/live graphics gates still required; no new scientific validity claim.
