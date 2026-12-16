@@ -1,6 +1,6 @@
 # Project State — 2026-11-19
 
-Version v0.3.0 (experimental). Sprint 003 is active on feature/integrate-advanced-studio-v0.3.
+Version v0.3.2 candidate (experimental; main v0.3.1; not installed). Sprint 003 is active on feature/integrate-advanced-studio-v0.3.
 
 The original Classic Terrain Lab v0.2 (MapLibre global 3D map, terrain editing, Worker point-release model and raft marker) remains at /. Claude's independent Three.js/WebGL2 GPU flood-simulator branch is integrated at /studio/ as Advanced Dam Studio. Its strengths include DEM-based reservoir construction, dam placement, progressive breach, detailed water shader, terrain undo, valley station routing and five camera modes. Geographic location passes between tools; numerical state does not.
 
