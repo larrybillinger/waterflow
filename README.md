@@ -2,7 +2,7 @@
 
 A full-screen, 3D, map-based terrain and flood experimentation lab. Fly across real-world terrain, excavate or raise land with a brush, release a hypothetical flow, and inspect animated depth, arrival time, and high-water levels.
 
-**Status: v0.3.0 experimental suite: two independent hydraulic engines, neither calibrated. NOT a flood forecast, evacuation tool, or engineering-grade dam-break model.**
+**Status: v0.3.2 candidate experimental suite: two independent hydraulic engines, neither calibrated. NOT a flood forecast, evacuation tool, or engineering-grade dam-break model.**
 
 ## Two integrated workspaces
 

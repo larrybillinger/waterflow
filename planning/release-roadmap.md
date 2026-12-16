@@ -26,3 +26,5 @@ Numbers are proposed planning allocations except explicitly existing candidates;
 ## Change history
 
 - 2026-12-14 — Created from issue #8 (Claude, hub report 00076). No version, code or deployment change.
+
+- 00092: v0.3.2 upstream tile safety patch candidate for #11/#12; 0.4.0 benchmark/terrain work remains separate.

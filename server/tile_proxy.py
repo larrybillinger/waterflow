@@ -113,22 +113,43 @@ async def tile_proxy(u: str = Query(min_length=1, max_length=550)) -> Response:
     try:
         async with _upstream_limit:
             async with httpx.AsyncClient(timeout=12, follow_redirects=False) as client:
-                response = await client.get(
-                    url, headers={"User-Agent": "Waterflow/0.3 (public map tile viewer)"}
-                )
+                async with client.stream(
+                    "GET", url, headers={
+                        "User-Agent": "Waterflow/0.3 (public map tile viewer)",
+                        "Accept-Encoding": "identity",
+                    }
+                ) as response:
+                    if response.status_code != 200:
+                        logger.warning("Public tile responded %s: %s", response.status_code, url)
+                        raise HTTPException(status_code=502, detail="Public tile provider did not return an image")
+                    content_type = response.headers.get("content-type", "").split(";")[0].lower().strip()
+                    if content_type not in {"image/png", "image/jpeg", "image/webp", "image/jpg"}:
+                        raise HTTPException(status_code=502, detail="Upstream response was not an image tile")
+                    # Never buffer/decompress an unbounded encoded response.
+                    if response.headers.get("content-encoding", "identity").lower().strip() != "identity":
+                        raise HTTPException(status_code=502, detail="Unsupported upstream tile encoding")
+                    declared = response.headers.get("content-length")
+                    if declared is not None:
+                        if not declared.isascii() or not declared.isdecimal():
+                            raise HTTPException(status_code=502, detail="Upstream image tile had invalid size")
+                        try:
+                            length = int(declared)
+                        except ValueError as exc:
+                            raise HTTPException(status_code=502, detail="Upstream image tile had invalid size") from exc
+                        if not 0 < length <= MAX_TILE_BYTES:
+                            raise HTTPException(status_code=502, detail="Upstream image tile had invalid size")
+                    received = bytearray()
+                    async for chunk in response.aiter_raw():
+                        if len(chunk) > MAX_TILE_BYTES - len(received):
+                            raise HTTPException(status_code=502, detail="Upstream image tile had invalid size")
+                        received.extend(chunk)
+                    if not received or (declared is not None and len(received) != length):
+                        raise HTTPException(status_code=502, detail="Upstream image tile had invalid size")
+                    body = bytes(received)
     except (httpx.HTTPError, TimeoutError) as exc:
         logger.warning("Upstream tile failed %s: %s", url, exc)
         raise HTTPException(status_code=502, detail="Public tile provider could not be reached") from exc
 
-    if response.status_code != 200:
-        logger.warning("Public tile responded %s: %s", response.status_code, url)
-        raise HTTPException(status_code=502, detail="Public tile provider did not return an image")
-    content_type = response.headers.get("content-type", "").split(";")[0].lower().strip()
-    if content_type not in {"image/png", "image/jpeg", "image/webp", "image/jpg"}:
-        raise HTTPException(status_code=502, detail="Upstream response was not an image tile")
-    body = response.content
-    if not body or len(body) > MAX_TILE_BYTES:
-        raise HTTPException(status_code=502, detail="Upstream image tile had invalid size")
     _store(url, body, content_type)
     return Response(body, media_type=content_type,
                     headers={"Cache-Control": "public, max-age=3600", "X-Waterflow-Cache": "miss"})

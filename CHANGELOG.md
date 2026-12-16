@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.3.2 — 2026-12-14 (candidate)
+
+- Classic fixed-provider DEM requests refuse redirects (#11).
+- Studio tile proxy reads bounded image streams and rejects oversized, compressed or invalid-length responses before caching (#12).
+- Add synthetic stream and redirect regressions. No solver, scenario, provider allowlist or public exposure changes; scientific and full integration gates remain pending.
+
 ## v0.3.1 — 2026-11-19
 
 - Added a containerized CI smoke test that serves both integrated apps and fetches a real generated Studio JS bundle.
